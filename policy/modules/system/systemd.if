@@ -846,22 +846,6 @@ interface(`systemd_dontaudit_watch_user_runtime_dirs',`
 ######################################
 ## <summary>
 ##   Allow the specified domain to read system-wide systemd
-##   user unit files.  (Deprecated)
-## </summary>
-## <param name="domain">
-##	<summary>
-##	Domain allowed access.
-##	</summary>
-## </param>
-#
-interface(`systemd_read_user_unit_files',`
-	refpolicywarn(`$0($*) has been deprecated, please use systemd_read_user_runtime_units_files() instead.')
-	systemd_read_user_units_files($1)
-')
-
-######################################
-## <summary>
-##   Allow the specified domain to read system-wide systemd
 ##   user unit files.
 ## </summary>
 ## <param name="domain">
@@ -878,21 +862,6 @@ interface(`systemd_read_user_units_files',`
 	allow $1 systemd_user_unit_t:dir list_dir_perms;
 	allow $1 systemd_user_unit_t:file read_file_perms;
 	allow $1 systemd_user_unit_t:lnk_file read_lnk_file_perms;
-')
-
-######################################
-## <summary>
-##   Allow the specified domain to read systemd user runtime unit files.  (Deprecated)
-## </summary>
-## <param name="domain">
-##	<summary>
-##	Domain allowed access.
-##	</summary>
-## </param>
-#
-interface(`systemd_read_user_runtime_units',`
-	refpolicywarn(`$0($*) has been deprecated, please use systemd_read_user_runtime_units_files() instead.')
-	systemd_read_user_runtime_units_files($1)
 ')
 
 ######################################
@@ -950,21 +919,6 @@ interface(`systemd_list_user_runtime_unit_dirs',`
 	')
 
 	list_dirs_pattern($1, systemd_user_runtime_unit_t, systemd_user_runtime_unit_t)
-')
-
-######################################
-## <summary>
-##   Allow the specified domain to get the status of systemd user runtime units.  (Deprecated)
-## </summary>
-## <param name="domain">
-##	<summary>
-##	Domain allowed access.
-##	</summary>
-## </param>
-#
-interface(`systemd_status_user_runtime_units',`
-	refpolicywarn(`$0($*) has been deprecated, please use systemd_get_user_runtime_units_status() instead.')
-	systemd_get_user_runtime_units_status($1)
 ')
 
 ######################################

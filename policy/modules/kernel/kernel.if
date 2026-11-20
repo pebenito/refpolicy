@@ -1080,22 +1080,6 @@ interface(`kernel_watch_proc_dirs',`
 
 ########################################
 ## <summary>
-##	Mount on proc directories.  (Deprecated)
-## </summary>
-## <param name="domain">
-##	<summary>
-##	Domain allowed access.
-##	</summary>
-## </param>
-## <rolecap/>
-#
-interface(`kernel_mounton_proc',`
-	refpolicywarn(`$0($*) has been deprecated, please use kernel_mounton_proc_dirs() instead.')
-	kernel_mounton_proc_dirs($1)
-')
-
-########################################
-## <summary>
 ##	Do not audit attempts to set the
 ##	attributes of directories in /proc.
 ## </summary>

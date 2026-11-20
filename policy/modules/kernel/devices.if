@@ -4593,21 +4593,6 @@ interface(`dev_rw_sysdig',`
 
 ########################################
 ## <summary>
-##	Mount a filesystem on sysfs.  (Deprecated)
-## </summary>
-## <param name="domain">
-##	<summary>
-##	Domain allow access.
-##	</summary>
-## </param>
-#
-interface(`dev_mounton_sysfs',`
-	refpolicywarn(`$0($*) has been deprecated, please use dev_mounton_sysfs_dirs() instead.')
-	dev_mounton_sysfs_dirs($1)
-')
-
-########################################
-## <summary>
 ##	Associate a file to a sysfs filesystem.
 ## </summary>
 ## <param name="file_type">

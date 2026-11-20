@@ -3932,23 +3932,6 @@ interface(`files_dontaudit_exec_etc_runtime_files',`
 
 ########################################
 ## <summary>
-##	Do not audit attempts to execute files
-##	in /etc that are dynamically
-##	created on boot, such as mtab.
-## </summary>
-## <param name="domain">
-##	<summary>
-##	Domain to not audit.
-##	</summary>
-## </param>
-#
-interface(`files_dontaudit_execuite_etc_runtime_files',`
-	refpolicywarn(`$0($*) has been deprecated, please use files_dontaudit_exec_etc_runtime_files() instead.')
-	files_dontaudit_exec_etc_runtime_files($1)
-')
-
-########################################
-## <summary>
 ##	Do not audit attempts to read files
 ##	in /etc
 ## </summary>
@@ -6555,22 +6538,6 @@ interface(`files_read_var_lib_symlinks',`
 
 # cjp: the next two interfaces really need to be fixed
 # in some way.  They really need their own types.
-
-########################################
-## <summary>
-##	Create, read, write, and delete the
-##	pseudorandom number generator seed.
-## </summary>
-## <param name="domain">
-##	<summary>
-##	Domain allowed access.
-##	</summary>
-## </param>
-#
-interface(`files_manage_urandom_seed',`
-	refpolicywarn(`$0($*) has been deprecated, please use init_manage_random_seed() instead.')
-	init_manage_random_seed($1)
-')
 
 # cjp: the next interface really needs to be fixed
 # in some way.  It really needs its own type.

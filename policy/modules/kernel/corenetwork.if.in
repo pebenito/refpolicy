@@ -280,7 +280,6 @@ interface(`corenet_ib_endport',`
 ##	<ul>
 ##		<li>corenet_all_recvfrom_unlabeled()</li>
 ##		<li>corenet_tcp_sendrecv_generic_node()</li>
-##		<li>corenet_tcp_sendrecv_all_ports()</li>
 ##		<li>corenet_tcp_connect_all_ports()</li>
 ##	</ul>
 ##	<p>
@@ -291,7 +290,6 @@ interface(`corenet_ib_endport',`
 ##	allow myclient_t self:tcp_socket create_stream_socket_perms;
 ##	corenet_tcp_sendrecv_generic_if(myclient_t)
 ##	corenet_tcp_sendrecv_generic_node(myclient_t)
-##	corenet_tcp_sendrecv_all_ports(myclient_t)
 ##	corenet_tcp_connect_all_ports(myclient_t)
 ##	corenet_all_recvfrom_unlabeled(myclient_t)
 ##	</p>
@@ -400,7 +398,6 @@ interface(`corenet_dontaudit_udp_receive_generic_if',`
 ##	<ul>
 ##		<li>corenet_all_recvfrom_unlabeled()</li>
 ##		<li>corenet_udp_sendrecv_generic_node()</li>
-##		<li>corenet_udp_sendrecv_all_ports()</li>
 ##	</ul>
 ##	<p>
 ##	Example client being able to send to all ports over
@@ -410,7 +407,6 @@ interface(`corenet_dontaudit_udp_receive_generic_if',`
 ##	allow myclient_t self:udp_socket create_socket_perms;
 ##	corenet_udp_sendrecv_generic_if(myclient_t)
 ##	corenet_udp_sendrecv_generic_node(myclient_t)
-##	corenet_udp_sendrecv_all_ports(myclient_t)
 ##	corenet_all_recvfrom_unlabeled(myclient_t)
 ##	</p>
 ## </desc>
@@ -700,7 +696,6 @@ interface(`corenet_raw_sendrecv_all_if',`
 ##	<ul>
 ##		<li>corenet_all_recvfrom_unlabeled()</li>
 ##		<li>corenet_tcp_sendrecv_generic_if()</li>
-##		<li>corenet_tcp_sendrecv_all_ports()</li>
 ##		<li>corenet_tcp_connect_all_ports()</li>
 ##	</ul>
 ##	<p>
@@ -711,7 +706,6 @@ interface(`corenet_raw_sendrecv_all_if',`
 ##	allow myclient_t self:tcp_socket create_stream_socket_perms;
 ##	corenet_tcp_sendrecv_generic_if(myclient_t)
 ##	corenet_tcp_sendrecv_generic_node(myclient_t)
-##	corenet_tcp_sendrecv_all_ports(myclient_t)
 ##	corenet_tcp_connect_all_ports(myclient_t)
 ##	corenet_all_recvfrom_unlabeled(myclient_t)
 ##	</p>
@@ -782,7 +776,6 @@ interface(`corenet_udp_receive_generic_node',`
 ##	<ul>
 ##		<li>corenet_all_recvfrom_unlabeled()</li>
 ##		<li>corenet_udp_sendrecv_generic_if()</li>
-##		<li>corenet_udp_sendrecv_all_ports()</li>
 ##	</ul>
 ##	<p>
 ##	Example client being able to send to all ports over
@@ -792,7 +785,6 @@ interface(`corenet_udp_receive_generic_node',`
 ##	allow myclient_t self:udp_socket create_socket_perms;
 ##	corenet_udp_sendrecv_generic_if(myclient_t)
 ##	corenet_udp_sendrecv_generic_node(myclient_t)
-##	corenet_udp_sendrecv_all_ports(myclient_t)
 ##	corenet_all_recvfrom_unlabeled(myclient_t)
 ##	</p>
 ## </desc>
@@ -1283,20 +1275,6 @@ interface(`corenet_raw_bind_all_nodes',`
 
 ########################################
 ## <summary>
-##	Send and receive TCP network traffic on generic ports.
-## </summary>
-## <param name="domain">
-##	<summary>
-##	Domain allowed access.
-##	</summary>
-## </param>
-#
-interface(`corenet_tcp_sendrecv_generic_port',`
-	refpolicywarn(`$0($*) has been deprecated, please remove.')
-')
-
-########################################
-## <summary>
 ##	Bind SCTP sockets to all nodes.
 ## </summary>
 ## <param name="domain">
@@ -1313,62 +1291,6 @@ interface(`corenet_sctp_bind_all_nodes',`
 	allow $1 node_type:sctp_socket node_bind;
 ')
 
-
-########################################
-## <summary>
-##	Do not audit send and receive TCP network traffic on generic ports.
-## </summary>
-## <param name="domain">
-##	<summary>
-##	Domain allowed access.
-##	</summary>
-## </param>
-#
-interface(`corenet_dontaudit_tcp_sendrecv_generic_port',`
-	refpolicywarn(`$0($*) has been deprecated, please remove.')
-')
-
-########################################
-## <summary>
-##	Send UDP network traffic on generic ports.
-## </summary>
-## <param name="domain">
-##	<summary>
-##	Domain allowed access.
-##	</summary>
-## </param>
-#
-interface(`corenet_udp_send_generic_port',`
-	refpolicywarn(`$0($*) has been deprecated, please remove.')
-')
-
-########################################
-## <summary>
-##	Receive UDP network traffic on generic ports.
-## </summary>
-## <param name="domain">
-##	<summary>
-##	Domain allowed access.
-##	</summary>
-## </param>
-#
-interface(`corenet_udp_receive_generic_port',`
-	refpolicywarn(`$0($*) has been deprecated, please remove.')
-')
-
-########################################
-## <summary>
-##	Send and receive UDP network traffic on generic ports.
-## </summary>
-## <param name="domain">
-##	<summary>
-##	Domain allowed access.
-##	</summary>
-## </param>
-#
-interface(`corenet_udp_sendrecv_generic_port',`
-	refpolicywarn(`$0($*) has been deprecated, please remove.')
-')
 
 ########################################
 ## <summary>
@@ -1448,60 +1370,6 @@ interface(`corenet_tcp_connect_generic_port',`
 
 ########################################
 ## <summary>
-##	Send and receive TCP network traffic on all ports.
-## </summary>
-## <desc>
-##	<p>
-##	Send and receive TCP network traffic on all ports.
-##	Related interfaces:
-##	</p>
-##	<ul>
-##		<li>corenet_all_recvfrom_unlabeled()</li>
-##		<li>corenet_tcp_sendrecv_generic_if()</li>
-##		<li>corenet_tcp_sendrecv_generic_node()</li>
-##		<li>corenet_tcp_connect_all_ports()</li>
-##		<li>corenet_tcp_bind_all_ports()</li>
-##	</ul>
-##	<p>
-##	Example client being able to connect to all ports over
-##	generic nodes, without labeled networking:
-##	</p>
-##	<p>
-##	allow myclient_t self:tcp_socket create_stream_socket_perms;
-##	corenet_tcp_sendrecv_generic_if(myclient_t)
-##	corenet_tcp_sendrecv_generic_node(myclient_t)
-##	corenet_tcp_sendrecv_all_ports(myclient_t)
-##	corenet_tcp_connect_all_ports(myclient_t)
-##	corenet_all_recvfrom_unlabeled(myclient_t)
-##	</p>
-## </desc>
-## <param name="domain">
-##	<summary>
-##	Domain allowed access.
-##	</summary>
-## </param>
-## <infoflow type="both" weight="10"/>
-#
-interface(`corenet_tcp_sendrecv_all_ports',`
-	refpolicywarn(`$0($*) has been deprecated, please remove.')
-')
-
-########################################
-## <summary>
-##	Send UDP network traffic on all ports.
-## </summary>
-## <param name="domain">
-##	<summary>
-##	Domain allowed access.
-##	</summary>
-## </param>
-#
-interface(`corenet_udp_send_all_ports',`
-	refpolicywarn(`$0($*) has been deprecated, please remove.')
-')
-
-########################################
-## <summary>
 ##	Bind SCTP sockets to generic ports.
 ## </summary>
 ## <param name="domain">
@@ -1518,58 +1386,6 @@ interface(`corenet_sctp_bind_generic_port',`
 
 	allow $1 { port_t unreserved_port_t }:sctp_socket name_bind;
 	dontaudit $1 defined_port_type:sctp_socket name_bind;
-')
-
-########################################
-## <summary>
-##	Receive UDP network traffic on all ports.
-## </summary>
-## <param name="domain">
-##	<summary>
-##	Domain allowed access.
-##	</summary>
-## </param>
-#
-interface(`corenet_udp_receive_all_ports',`
-	refpolicywarn(`$0($*) has been deprecated, please remove.')
-')
-
-########################################
-## <summary>
-##	Send and receive UDP network traffic on all ports.
-## </summary>
-## <desc>
-##	<p>
-##	Send and receive UDP network traffic on all ports.
-##	Related interfaces:
-##	</p>
-##	<ul>
-##		<li>corenet_all_recvfrom_unlabeled()</li>
-##		<li>corenet_udp_sendrecv_generic_if()</li>
-##		<li>corenet_udp_sendrecv_generic_node()</li>
-##		<li>corenet_udp_bind_all_ports()</li>
-##	</ul>
-##	<p>
-##	Example client being able to send to all ports over
-##	generic nodes, without labeled networking:
-##	</p>
-##	<p>
-##	allow myclient_t self:udp_socket create_socket_perms;
-##	corenet_udp_sendrecv_generic_if(myclient_t)
-##	corenet_udp_sendrecv_generic_node(myclient_t)
-##	corenet_udp_sendrecv_all_ports(myclient_t)
-##	corenet_all_recvfrom_unlabeled(myclient_t)
-##	</p>
-## </desc>
-## <param name="domain">
-##	<summary>
-##	Domain allowed access.
-##	</summary>
-## </param>
-## <infoflow type="both" weight="10"/>
-#
-interface(`corenet_udp_sendrecv_all_ports',`
-	refpolicywarn(`$0($*) has been deprecated, please remove.')
 ')
 
 ########################################
@@ -1698,7 +1514,6 @@ interface(`corenet_dontaudit_udp_bind_all_ports',`
 ##		<li>corenet_all_recvfrom_unlabeled()</li>
 ##		<li>corenet_tcp_sendrecv_generic_if()</li>
 ##		<li>corenet_tcp_sendrecv_generic_node()</li>
-##		<li>corenet_tcp_sendrecv_all_ports()</li>
 ##		<li>corenet_tcp_bind_all_ports()</li>
 ##	</ul>
 ##	<p>
@@ -1709,7 +1524,6 @@ interface(`corenet_dontaudit_udp_bind_all_ports',`
 ##	allow myclient_t self:tcp_socket create_stream_socket_perms;
 ##	corenet_tcp_sendrecv_generic_if(myclient_t)
 ##	corenet_tcp_sendrecv_generic_node(myclient_t)
-##	corenet_tcp_sendrecv_all_ports(myclient_t)
 ##	corenet_tcp_connect_all_ports(myclient_t)
 ##	corenet_all_recvfrom_unlabeled(myclient_t)
 ##	</p>
@@ -1746,62 +1560,6 @@ interface(`corenet_dontaudit_tcp_connect_all_ports',`
 	')
 
 	dontaudit $1 port_type:tcp_socket name_connect;
-')
-
-########################################
-## <summary>
-##	Send and receive TCP network traffic on generic reserved ports.
-## </summary>
-## <param name="domain">
-##	<summary>
-##	Domain allowed access.
-##	</summary>
-## </param>
-#
-interface(`corenet_tcp_sendrecv_reserved_port',`
-	refpolicywarn(`$0($*) has been deprecated, please remove.')
-')
-
-########################################
-## <summary>
-##	Send UDP network traffic on generic reserved ports.
-## </summary>
-## <param name="domain">
-##	<summary>
-##	Domain allowed access.
-##	</summary>
-## </param>
-#
-interface(`corenet_udp_send_reserved_port',`
-	refpolicywarn(`$0($*) has been deprecated, please remove.')
-')
-
-########################################
-## <summary>
-##	Receive UDP network traffic on generic reserved ports.
-## </summary>
-## <param name="domain">
-##	<summary>
-##	Domain allowed access.
-##	</summary>
-## </param>
-#
-interface(`corenet_udp_receive_reserved_port',`
-	refpolicywarn(`$0($*) has been deprecated, please remove.')
-')
-
-########################################
-## <summary>
-##	Send and receive UDP network traffic on generic reserved ports.
-## </summary>
-## <param name="domain">
-##	<summary>
-##	Domain allowed access.
-##	</summary>
-## </param>
-#
-interface(`corenet_udp_sendrecv_reserved_port',`
-	refpolicywarn(`$0($*) has been deprecated, please remove.')
 ')
 
 ########################################
@@ -1895,62 +1653,6 @@ interface(`corenet_dontaudit_sctp_bind_all_ports',`
 	')
 
 	dontaudit $1 port_type:sctp_socket name_bind;
-')
-
-########################################
-## <summary>
-##	Send and receive TCP network traffic on all reserved ports.
-## </summary>
-## <param name="domain">
-##	<summary>
-##	Domain allowed access.
-##	</summary>
-## </param>
-#
-interface(`corenet_tcp_sendrecv_all_reserved_ports',`
-	refpolicywarn(`$0($*) has been deprecated, please remove.')
-')
-
-########################################
-## <summary>
-##	Send UDP network traffic on all reserved ports.
-## </summary>
-## <param name="domain">
-##	<summary>
-##	Domain allowed access.
-##	</summary>
-## </param>
-#
-interface(`corenet_udp_send_all_reserved_ports',`
-	refpolicywarn(`$0($*) has been deprecated, please remove.')
-')
-
-########################################
-## <summary>
-##	Receive UDP network traffic on all reserved ports.
-## </summary>
-## <param name="domain">
-##	<summary>
-##	Domain allowed access.
-##	</summary>
-## </param>
-#
-interface(`corenet_udp_receive_all_reserved_ports',`
-	refpolicywarn(`$0($*) has been deprecated, please remove.')
-')
-
-########################################
-## <summary>
-##	Send and receive UDP network traffic on all reserved ports.
-## </summary>
-## <param name="domain">
-##	<summary>
-##	Domain allowed access.
-##	</summary>
-## </param>
-#
-interface(`corenet_udp_sendrecv_all_reserved_ports',`
-	refpolicywarn(`$0($*) has been deprecated, please remove.')
 ')
 
 ########################################

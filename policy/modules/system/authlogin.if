@@ -451,24 +451,6 @@ interface(`auth_domtrans_chk_passwd',`
 
 ########################################
 ## <summary>
-##	Run unix_chkpwd to check a password.
-## 	Stripped down version to be called within boolean
-## </summary>
-## <param name="domain">
-##	<summary>
-##	Domain allowed to transition.
-##	</summary>
-## </param>
-#
-interface(`auth_domtrans_chkpwd',`
-	refpolicywarn(`$0($*) has been deprecated, please use auth_domtrans_chk_passwd($1); auth_domtrans_upd_passwd($1) instead.')
-
-	auth_domtrans_chk_passwd($1)
-	auth_domtrans_upd_passwd($1)
-')
-
-########################################
-## <summary>
 ##	Execute chkpwd programs in the chkpwd domain.
 ## </summary>
 ## <param name="domain">
